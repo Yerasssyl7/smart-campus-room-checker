@@ -86,6 +86,60 @@ describe('checkAvailability — AC2 (max 120 minutes)', () => {
   });
 });
 
+describe('checkAvailability — AC2/AC6 duration feedback (Issue #1, regression Issue #2)', () => {
+  it('rejects a 0-minute request (start == end) with an understandable message', () => {
+    const result = checkAvailability({
+      room: openRoom,
+      start: 540,
+      end: 540,
+      currentTime: CURRENT_TIME,
+      bookings: [],
+    });
+    expect(result.ok).toBe(false);
+    expect(result.reason).toMatch(/earlier than end time/i);
+  });
+
+  it('121-minute request: message states the limit, the requested length and how to fix it', () => {
+    // 09:00–11:01 = 121 min.
+    const result = checkAvailability({
+      room: openRoom,
+      start: 540,
+      end: 661,
+      currentTime: CURRENT_TIME,
+      bookings: [],
+    });
+    expect(result.ok).toBe(false);
+    expect(result.reason).toBe(
+      'Bookings cannot be longer than 120 minutes (requested 121 min). ' +
+        'Shorten it by 1 min, e.g. end at 11:00.'
+    );
+  });
+
+  it('121-minute request is rejected by duration even when it also overlaps (check order unchanged)', () => {
+    const result = checkAvailability({
+      room: openRoom,
+      start: 540,
+      end: 661,
+      currentTime: CURRENT_TIME,
+      bookings: initialBookings.filter((b) => b.roomId === openRoom.id),
+    });
+    expect(result.ok).toBe(false);
+    expect(result.reason).toMatch(/^Bookings cannot be longer than 120 minutes/);
+  });
+
+  it('does not mutate booking fixtures when rejecting a 121-minute request', () => {
+    const before = JSON.stringify(initialBookings);
+    checkAvailability({
+      room: openRoom,
+      start: 540,
+      end: 661,
+      currentTime: CURRENT_TIME,
+      bookings: initialBookings,
+    });
+    expect(JSON.stringify(initialBookings)).toBe(before);
+  });
+});
+
 describe('checkAvailability — AC3 (blocked room)', () => {
   it('rejects a blocked room regardless of a valid interval', () => {
     // AC3: "reject a blocked room." Auditorium C is blocked in the fixtures.
