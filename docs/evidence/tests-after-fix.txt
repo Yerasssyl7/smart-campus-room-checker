@@ -1,0 +1,56 @@
+
+ RUN  v2.1.9 C:/Users/Ерасыл/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/20720c21-e91d-493b-bdab-a3404378848e/86ee490c-1b5f-4a7c-b785-daa4cff4a664/scratch-2026-12-03-2d2f80/smart-campus/project
+
+ ✓ src/validation.test.ts > checkAvailability — AC1 (valid interval, start must be after currentTime) > rejects a start time strictly in the past (07:00 < currentTime 08:00)
+ ✓ src/validation.test.ts > checkAvailability — AC1 (valid interval, start must be after currentTime) > rejects a start time in the past (start <= currentTime)
+ ✓ src/validation.test.ts > checkAvailability — AC1 (valid interval, start must be after currentTime) > rejects a reversed interval where start >= end
+ ✓ src/validation.test.ts > checkAvailability — AC2 (max 120 minutes) > rejects a 121-minute booking
+ ✓ src/validation.test.ts > checkAvailability — AC2 (max 120 minutes) > accepts a 120-minute booking on an otherwise-free room
+ ✓ src/validation.test.ts > checkAvailability — AC2/AC6 duration feedback (Issue #1, regression Issue #2) > rejects a 0-minute request (start == end) with an understandable message
+ ✓ src/validation.test.ts > checkAvailability — AC2/AC6 duration feedback (Issue #1, regression Issue #2) > 121-minute request: message states the limit, the requested length and how to fix it
+ ✓ src/validation.test.ts > checkAvailability — AC2/AC6 duration feedback (Issue #1, regression Issue #2) > 121-minute request is rejected by duration even when it also overlaps (check order unchanged)
+ ✓ src/validation.test.ts > checkAvailability — AC2/AC6 duration feedback (Issue #1, regression Issue #2) > does not mutate booking fixtures when rejecting a 121-minute request
+ ✓ src/validation.test.ts > checkAvailability — AC3 (blocked room) > rejects a blocked room regardless of a valid interval
+ ✓ src/validation.test.ts > checkAvailability — AC4 (overlaps rejected, touching endpoints allowed) > rejects a booking that overlaps an existing one
+ ✓ src/validation.test.ts > checkAvailability — AC4 (overlaps rejected, touching endpoints allowed) > allows a booking that only touches an existing booking at its endpoint
+ ✓ src/validation.test.ts > checkAvailability — AC5 (no mutation of booking data) > leaves the booking fixtures structurally unchanged after a call
+ ✓ src/explain.test.ts > reason code follows the real checker messages > available
+ ✓ src/explain.test.ts > reason code follows the real checker messages > overlap
+ ✓ src/explain.test.ts > reason code follows the real checker messages > blocked
+ ✓ src/explain.test.ts > reason code follows the real checker messages > past_time
+ ✓ src/explain.test.ts > reason code follows the real checker messages > duration_exceeded
+ ✓ src/explain.test.ts > reason code follows the real checker messages > invalid_time
+ ✓ src/explain.test.ts > reason code follows the real checker messages > unknown message -> null
+ ✓ src/explain.test.ts > input validation (AC3) > accepts a good input
+ ✓ src/explain.test.ts > input validation (AC3) > rejects empty roomLabel
+ ✓ src/explain.test.ts > input validation (AC3) > rejects a 81-char roomLabel
+ ✓ src/explain.test.ts > input validation (AC3) > rejects malformed time
+ ✓ src/explain.test.ts > input validation (AC3) > rejects NaN times from an empty form
+ ✓ src/explain.test.ts > input validation (AC3) > rejects isAvailable / reasonCode disagreement
+ ✓ src/explain.test.ts > input validation (AC3) > rejects null
+ ✓ src/explain.test.ts > prompt > system text keeps the rules, user part is exactly five fields
+ ✓ src/explain.test.ts > prompt > injection text stays inside the user JSON only
+ ✓ src/explain.test.ts > output validation (AC2) > accepts a matching available text
+ ✓ src/explain.test.ts > output validation (AC2) > rejects empty
+ ✓ src/explain.test.ts > output validation (AC2) > rejects 3 sentences
+ ✓ src/explain.test.ts > output validation (AC2) > rejects too long
+ ✓ src/explain.test.ts > output validation (AC2) > rejects "isn't available" for an available room
+ ✓ src/explain.test.ts > output validation (AC2) > rejects "is available" for an unavailable room
+ ✓ src/explain.test.ts > output validation (AC2) > accepts cautious wording with both apostrophes
+ ✓ src/explain.test.ts > output validation (AC2) > rejects an invented time
+ ✓ src/explain.test.ts > output validation (AC2) > rejects an invented single-digit time
+ ✓ src/explain.test.ts > explainAvailability: success and failures (AC4) > success uses the model text
+ ✓ src/explain.test.ts > explainAvailability: success and failures (AC4) > each real rule gives a text that agrees with the checker
+ ✓ src/explain.test.ts > explainAvailability: success and failures (AC4) > error -> deterministic fallback
+ ✓ src/explain.test.ts > explainAvailability: success and failures (AC4) > missing key -> deterministic fallback
+ ✓ src/explain.test.ts > explainAvailability: success and failures (AC4) > timeout -> fallback only after the time limit
+ ✓ src/explain.test.ts > explainAvailability: success and failures (AC4) > a slow but valid answer (500 ms) is still used
+ ✓ src/explain.test.ts > explainAvailability: success and failures (AC4) > a model that lies about the status -> fallback
+ ✓ src/explain.test.ts > explainAvailability: success and failures (AC4) > invalid input -> generic fallback
+ ✓ src/explain.test.ts > AC5: checker and bookings are not touched > bookings data stays unchanged
+
+ Test Files  2 passed (2)
+      Tests  47 passed (47)
+   Start at  17:31:54
+   Duration  784ms (transform 128ms, setup 0ms, collect 167ms, tests 21ms, environment 1ms, prepare 518ms)
+
