@@ -20,10 +20,22 @@ function validateInterval(start: number, end: number, currentTime: number): Vali
   return { ok: true };
 }
 
-/** AC2 — booking may not exceed 120 minutes. */
+const MAX_DURATION_MINUTES = 120;
+
+/**
+ * AC2 — booking may not exceed 120 minutes.
+ * The reason must keep the "Bookings cannot be longer" prefix: explain.ts maps it to `duration_exceeded`.
+ */
 function validateDuration(start: number, end: number): ValidationResult {
-  if (end - start > 120) {
-    return { ok: false, reason: 'Bookings cannot be longer than 120 minutes.' };
+  const duration = end - start;
+  if (duration > MAX_DURATION_MINUTES) {
+    const excess = duration - MAX_DURATION_MINUTES;
+    return {
+      ok: false,
+      reason:
+        `Bookings cannot be longer than ${MAX_DURATION_MINUTES} minutes (requested ${duration} min). ` +
+        `Shorten it by ${excess} min, e.g. end at ${fmt(start + MAX_DURATION_MINUTES)}.`,
+    };
   }
   return { ok: true };
 }
